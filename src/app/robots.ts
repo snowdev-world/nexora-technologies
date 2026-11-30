@@ -1,3 +1,4 @@
+
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,7 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    // Add your real domain after deployment.
-    sitemap: "https://YOUR-DOMAIN.com/sitemap.xml",
+    sitemap: "https://nexora-technologies-three.vercel.app/sitemap.xml",
   };
 }

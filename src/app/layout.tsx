@@ -9,7 +9,11 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl = "https://nexora-technologies-three.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
   title: {
     default: "NEXORA TECHNOLOGIES | Building Digital Experiences",
     template: "%s | NEXORA TECHNOLOGIES",
@@ -19,6 +23,10 @@ export const metadata: Metadata = {
     "NEXORA TECHNOLOGIES creates modern websites, digital experiences, brand identities and creative solutions that help businesses grow.",
 
   applicationName: "NEXORA TECHNOLOGIES",
+
+  alternates: {
+    canonical: "/",
+  },
 
   keywords: [
     "NEXORA TECHNOLOGIES",
@@ -48,10 +56,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_NG",
+    url: siteUrl,
     siteName: "NEXORA TECHNOLOGIES",
     title: "NEXORA TECHNOLOGIES | Building Digital Experiences",
     description:
       "We create, design and deliver modern digital experiences that power businesses and bring ideas to life.",
+    images: [
+      {
+        url: "/images/nexora-hero-clean.png",
+        width: 1200,
+        height: 630,
+        alt: "NEXORA TECHNOLOGIES — Building Digital Experiences",
+      },
+    ],
   },
 
   twitter: {
@@ -59,6 +76,7 @@ export const metadata: Metadata = {
     title: "NEXORA TECHNOLOGIES",
     description:
       "Building Digital Experiences. Powering the Future.",
+    images: ["/images/nexora-hero-clean.png"],
   },
 
   robots: {
