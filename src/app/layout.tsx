@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -82,6 +81,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+
     googleBot: {
       index: true,
       follow: true,
@@ -92,6 +92,22 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "NEXORA TECHNOLOGIES",
+  url: siteUrl,
+  logo: `${siteUrl}/images/nexora-logo.png`,
+  description:
+    "NEXORA TECHNOLOGIES creates modern websites, digital experiences, brand identities and creative digital solutions that help businesses grow.",
+  slogan: "Building Digital Experiences. Powering the Future.",
+  email: "nexora.build26@gmail.com",
+  telephone: "+2348057587342",
+  sameAs: [
+    siteUrl,
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -100,6 +116,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
+        />
+
         {children}
       </body>
     </html>
